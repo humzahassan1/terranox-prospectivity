@@ -68,14 +68,6 @@ terranox-prospectivity/
 └── figures/                     # Generated plots
 ```
 
-## Future Improvements
-
-- Incorporate geological map data (SGMC) — host rock lithology (Morrison/Chinle formations) is one of the strongest predictors for sandstone-hosted U
-- Add terrain derivatives (slope, aspect, topographic wetness index) from DEM data
-- Experiment with Positive-Unlabeled (PU) learning — "no known deposit" does not equal "no deposit," and PU methods handle this more principally than the buffer-based negative sampling used here
-- Try deep learning on raw raster grids (multi-channel geophysical imagery)
-- Add SHAP dependence plots to understand non-linear feature interactions
-- Expand to other uranium-prospective regions (Athabasca Basin, Karoo)
 
 ## References
 

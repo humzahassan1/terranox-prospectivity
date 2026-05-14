@@ -44,13 +44,6 @@ All data is publicly available from the USGS:
 | Airborne radiometrics (K, eU, eTh) | [Radiometric surveys](https://mrdata.usgs.gov/radiometric/) | Continental grids | Raster features |
 | Aeromagnetic anomalies | [Magnetic anomaly map](https://mrdata.usgs.gov/magnetic/) | Continental grid | Raster features |
 
-## Setup
-
-```bash
-git clone https://github.com/amansoory/terranox-prospectivity.git
-cd terranox-prospectivity
-pip install -r requirements.txt
-```
 
 ### Data Download
 

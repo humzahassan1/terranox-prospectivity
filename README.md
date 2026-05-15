@@ -6,28 +6,28 @@ A machine learning pipeline that predicts where undiscovered uranium deposits ar
 
 ## Key Results
 
-- **Spatial CV AUC-ROC:** 0.813 (Random Forest) / 0.804 (XGBoost) — evaluated with leave-one-block-out spatial cross-validation to prevent data leakage from spatial autocorrelation
+- **Spatial CV AUC-ROC:** 0.813 (Random Forest) / 0.804 (XGBoost) - evaluated with leave-one-block-out spatial cross-validation to prevent data leakage from spatial autocorrelation
 - **Top predictive features:** Stream sediment iron (Fe%), sodium (Na%), uranium concentration (U ppm), cerium (Ce ppm), and airborne equivalent uranium (eU)
 - **Coverage:** 269,962 grid cells at ~1km resolution across the 360,000 km² study area
 - **Training data:** 6,873 known uranium occurrences (MRDS) used to generate 16,429 positive and 165,782 negative labeled grid cells
 
 ## What This Does
 
-1. **Gathers** public geological data — uranium occurrence records (USGS MRDS), stream sediment geochemistry (NURE-HSSR), airborne radiometric surveys (K, eU, eTh), and aeromagnetic anomaly grids
-2. **Engineers 20 features** on a ~1km grid covering the Colorado Plateau — radiometric concentrations, element ratios (eU/eTh, eU/K), IDW-interpolated geochemistry, and magnetic anomalies
+1. **Gathers** public geological data - uranium occurrence records (USGS MRDS), stream sediment geochemistry (NURE-HSSR), airborne radiometric surveys (K, eU, eTh), and aeromagnetic anomaly grids
+2. **Engineers 20 features** on a ~1km grid covering the Colorado Plateau - radiometric concentrations, element ratios (eU/eTh, eU/K), IDW-interpolated geochemistry, and magnetic anomalies
 3. **Trains** Random Forest and XGBoost classifiers to learn the geological "signature" of known uranium deposits
 4. **Generates** a continuous probability heatmap showing where the model predicts undiscovered deposits might exist
-5. **Evaluates** with spatial block cross-validation — the only honest way to evaluate geospatial ML
+5. **Evaluates** with spatial block cross-validation. the only honest way to evaluate geospatial ML
 
 ### Why Spatial Cross-Validation Matters
 
 Standard random train/test splits cause data leakage in geospatial ML because nearby grid cells are spatially autocorrelated — they share similar geology and thus similar features. This inflates evaluation metrics and gives a false sense of model quality.
 
-This project uses **leave-one-block-out spatial cross-validation** (3x3 grid = 9 geographic blocks), holding out entire subregions during evaluation. This provides a realistic estimate of how well the model generalizes to truly unseen areas — which is exactly what matters for mineral exploration.
+This project uses **leave-one-block-out spatial cross-validation** (3x3 grid = 9 geographic blocks), holding out entire subregions during evaluation. This provides a realistic estimate of how well the model generalizes to truly unseen areas, which is exactly what matters for mineral exploration.
 
 ### Feature Importance
 
-Both models agree that stream sediment geochemistry (NURE data) dominates over airborne geophysics for predicting uranium occurrence at this scale. Iron and sodium concentrations are the strongest predictors — consistent with the reducing environments and sodium-metasomatic alteration halos associated with Colorado Plateau sandstone-hosted uranium deposits.
+Both models agree that stream sediment geochemistry (NURE data) dominates over airborne geophysics for predicting uranium occurrence at this scale. Iron and sodium concentrations are the strongest predictors, consistent with the reducing environments and sodium-metasomatic alteration halos associated with Colorado Plateau sandstone-hosted uranium deposits.
 
 ![Feature Importance](figures/feature_importance.png)
 
